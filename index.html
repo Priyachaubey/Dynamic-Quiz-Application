@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz Challenge</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="app-container" class="bg-white shadow-2xl rounded-xl p-8 max-w-lg w-full quiz-container">
+
+        <!-- Screen 1: Configuration -->
+        <div id="config-screen" class="space-y-6">
+            <h1 class="text-3xl font-extrabold text-gray-800 text-center">Dynamic Quiz Challenge</h1>
+            <p class="text-sm text-gray-500 text-center">Select your preferences to begin the quiz. All questions are mandatory.</p>
+
+            <div class="space-y-4">
+                <label for="username" class="block text-sm font-medium text-gray-700">Your Name</label>
+                <input type="text" id="username" value="Frugal Tester" class="w-full p-3 border rounded-lg" />
+
+                <label for="category" class="block text-sm font-medium text-gray-700">Category</label>
+                <select id="category" class="w-full p-3 border rounded-lg">
+                    <option value="All">All Categories</option>
+                    <option value="Science">Science</option>
+                    <option value="History">History</option>
+                    <option value="Tech">Technology</option>
+                </select>
+
+                <label for="difficulty" class="block text-sm font-medium text-gray-700">Difficulty</label>
+                <select id="difficulty" class="w-full p-3 border rounded-lg">
+                    <option value="All">All Levels</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <button id="start-quiz-btn" onclick="startQuiz()" class="w-full bg-indigo-600 text-white p-3 rounded-lg font-semibold">
+                Start Quiz
+            </button>
+        </div>
+
+        <!-- Screen 2: Quiz -->
+        <div id="quiz-screen" class="hidden space-y-6">
+            <div class="flex justify-between items-center pb-4 border-b">
+                <span class="text-sm text-gray-600 font-medium">
+                    Question <span id="current-q-index"></span>/<span id="total-q-count"></span>
+                </span>
+
+                <div id="timer-display" class="p-2 px-4 bg-red-100 text-red-600 font-bold rounded-full text-lg">
+                    20
+                </div>
+            </div>
+
+            <div id="question-content" class="fade-in space-y-6">
+                <p id="question-text" class="text-xl font-semibold text-gray-800"></p>
+                <div id="options-container" class="space-y-3"></div>
+            </div>
+
+            <div class="flex justify-between pt-4">
+                <button id="prev-btn" onclick="navigateQuestion(-1)" class="px-4 py-2 bg-gray-200 rounded-lg" disabled>
+                    Previous
+                </button>
+
+                <button id="next-submit-btn" onclick="nextQuestion()" class="px-6 py-2 bg-green-500 text-white rounded-lg">
+                    Next
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Results -->
+        <div id="results-screen" class="hidden space-y-6">
+            <h2 class="text-3xl font-extrabold text-indigo-600 text-center">Quiz Results</h2>
+            <p id="user-greeting" class="text-lg text-gray-700 text-center"></p>
+
+            <div class="bg-gray-50 p-4 rounded-lg shadow-inner space-y-2">
+                <p class="font-semibold text-green-700">Correct Answers: <span id="correct-answers"></span></p>
+                <p class="font-semibold text-red-700">Incorrect Answers: <span id="incorrect-answers"></span></p>
+                <p class="font-semibold text-blue-700">Total Score: <span id="total-score"></span>%</p>
+                <p class="font-semibold text-gray-700">Total Time Spent: <span id="total-time-spent"></span>s</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-800 border-b pb-2">Performance Analysis</h3>
+
+            <p class="text-sm font-medium text-gray-600">Answer Breakdown</p>
+            <canvas id="correctnessChart"></canvas>
+
+            <p class="text-sm font-medium text-gray-600 mt-4">Time Spent per Question</p>
+            <canvas id="timeSpentChart"></canvas>
+
+            <button onclick="window.location.reload()" class="w-full bg-indigo-500 text-white p-3 rounded-lg mt-4">
+                Take Another Quiz
+            </button>
+        </div>
+    </div>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>
